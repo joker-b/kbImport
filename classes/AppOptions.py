@@ -66,6 +66,7 @@ class AppOptions(object):
     self.unit_test = False
     self.version = "kbImport Default Options"
     self.now = time.time()
+    self.ancientYear = self.name.localtime(timestamp).tm_year-3 # three years ago
     if pargs is None:
       self.user_args(self.default_arguments())
     else:

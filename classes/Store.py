@@ -79,8 +79,12 @@ class Store(object):
     "Based on the source file's timestamp, seek (or create) an archive directory"
     # subdir = time.strftime("%Y",time.localtime(SrcFileStat.st_ctime))
     subdir = time.strftime("%Y", time.localtime(SrcFileStat.st_mtime))
+    subdiryear = time.localtime(SrcFileStat.st_mtime).tm_year
     result = os.path.join(ArchDir, subdir)
     report = ReportName + os.path.sep + subdir
+    if subdiryear < self.opt.ancientYear:
+      report = report + " (Caution: old directory)"
+      # TODO: correct as best you can
     self.safe_mkdir(result, report)
     return result
 
